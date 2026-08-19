@@ -1,0 +1,11 @@
+# Flora ETL pipeline — Python 3.11
+# Installer med:  pip install -r requirements.txt
+
+pyspark==3.5.3               # Transform. 3.5.x er den sidste serie der kører på Java 11
+requests==2.34.2             # Extract, metode 1
+wget==3.2                    # Extract, metode 2
+pandas==3.0.5                # Databehandling mellem Spark og MySQL
+matplotlib==3.11.1           # Visualisering
+mysql-connector-python==26.7.0   # MySQL-driver
+SQLAlchemy==2.0.52           # Bruges af pandas til to_sql/read_sql
+cryptography==50.0.0         # AES-GCM, AES-CBC og Fernet (kun version 2)
