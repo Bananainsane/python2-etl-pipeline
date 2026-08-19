@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Krypteringsnøgle — må ALDRIG i git
+.pipeline_key
+
+# Undervisningsmateriale — underviserens PDF'er, ikke vores at udgive
+kilder/
+
+# Rå download. Hentes automatisk af pipelinen ved kørsel.
+# Bemærk: Output_dir er IKKE ignoreret — diagrammerne og de to
+# transformerede CSV'er ligger med som dokumentation af resultatet.
+**/Input_dir/*
+!**/Input_dir/.gitkeep
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# macOS
+.DS_Store
+
+# AI-værktøj — ikke en del af afleveringen
+.claude/
+CLAUDE.md
+AGENTS.md
