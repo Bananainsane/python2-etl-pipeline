@@ -1,0 +1,21 @@
+{
+  "typeCheckingMode": "standard",
+
+  "venvPath": ".",
+  "venv": ".venv",
+
+  "exclude": [".venv", "**/__pycache__", "kilder"],
+
+  "//": "Disse tre rammer kun kode uden typeoplysninger - vores egne",
+  "//2": "parametre og tredjepartsbiblioteker som PySpark, hvis stubs er",
+  "//3": "ufuldstændige. Rigtige fejl bliver stadig fanget.",
+  "reportUnknownVariableType": false,
+  "reportUnknownMemberType": false,
+  "reportUnknownParameterType": false,
+  "reportUnknownArgumentType": false,
+  "reportMissingTypeStubs": false,
+
+  "//4": "PySpark: SparkSession.builder er en classproperty, som pyright",
+  "//5": "ikke kan følge. Koden virker - se transform.create_session().",
+  "reportAttributeAccessIssue": "warning"
+}
