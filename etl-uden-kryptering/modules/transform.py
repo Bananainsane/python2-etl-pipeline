@@ -63,9 +63,3 @@ def clean(frame):
     """
     return frame.dropna()
 
-
-def transform(spark, csv_path):
-    """Run the whole transform stage: read, clean, filter."""
-    raw = read_csv(spark, csv_path)
-    cleaned = clean(raw)
-    return filter_species(cleaned)

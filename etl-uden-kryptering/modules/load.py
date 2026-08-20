@@ -23,16 +23,6 @@ def transformed_filename(source_filename):
     return "transformed_" + source_filename
 
 
-def to_pandas(frame):
-    """Collect a Spark DataFrame into a pandas DataFrame.
-
-    Spark writes CSV as a folder of part-files, and writing to MySQL from
-    Spark needs an extra Java driver. For 50 rows neither is worth the
-    trouble, so we collect the data here and let pandas handle both outputs.
-    On a dataset too large to collect, this is the line that would change.
-    """
-    return frame.toPandas()
-
 
 def save_as_csv(frame, output_dir, source_filename):
     """Write the transformed data to Output_dir as a single CSV with headers."""

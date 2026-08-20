@@ -108,9 +108,9 @@ def run_transform(csv_path):
         print("[transform] " + str(total) + " observations in, " +
               str(kept) + " Iris-setosa kept")
 
-        # Collect the data while Spark is still running, because the dataframe
-        # is needed after the session is closed.
-        return load.to_pandas(filtered)
+        # Collect the data into pandas while Spark is still running - the
+        # dataframe is needed after the session has been closed.
+        return filtered.toPandas()
     finally:
         spark.stop()
 

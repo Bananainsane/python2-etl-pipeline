@@ -29,15 +29,6 @@ def transformed_filename(source_filename):
     return "transformed_" + source_filename
 
 
-def to_pandas(frame):
-    """Collect a Spark DataFrame into a pandas DataFrame.
-
-    Encryption happens one value at a time, so the data is brought into this
-    program here. On a dataset too large for that, the encryption would have
-    to move into Spark itself.
-    """
-    return frame.toPandas()
-
 
 # ------------------------------------------------------------------ crypto
 
@@ -101,10 +92,6 @@ def save_as_csv(frame, output_dir, source_filename, key):
 
     return target
 
-
-def read_encrypted_csv(csv_path, key):
-    """Read an encrypted CSV back and decrypt it."""
-    return decrypt_frame(pd.read_csv(csv_path, dtype=str), key)
 
 
 # ------------------------------------------------------------------ mysql
