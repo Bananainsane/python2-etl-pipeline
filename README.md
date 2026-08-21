@@ -14,6 +14,33 @@ Afleveringen indeholder **to versioner** af samme pipeline:
 
 ---
 
+## Hurtig start
+
+```bash
+cd ~/Skole/python2
+export JAVA_HOME=$(/usr/libexec/java_home -v 11)   # macOS
+source .venv/bin/activate
+
+cd etl-uden-kryptering
+python demo_extract.py      # alle tre extract-metoder
+python main.py              # hele pipelinen
+
+cd ../etl-med-kryptering
+python demo_security.py     # de tre krypteringsmetoder
+python main.py              # krypteret pipeline
+```
+
+De to første linjer køres én gang per terminal. Uden `JAVA_HOME` kan PySpark
+ikke finde Java og fejler ved opstart.
+
+Tjek at databasen svarer, før du starter:
+
+```bash
+mysqladmin ping        # forventer: mysqld is alive
+```
+
+---
+
 ## Installation
 
 Kræver **Python 3.11**, **Java 11** (PySpark) og en kørende **MySQL**-server.
